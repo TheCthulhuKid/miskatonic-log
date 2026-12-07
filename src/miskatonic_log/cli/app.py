@@ -7,7 +7,7 @@ from datetime import date
 from importlib.metadata import version
 from pathlib import Path
 
-from miskatonic_log.cli import notes, repos, stats, weeks
+from miskatonic_log.cli import notes, repos, stats, tags, weeks
 from miskatonic_log.cli.context import Context
 from miskatonic_log.collectors.base import Collector
 from miskatonic_log.collectors.registry import build_collectors
@@ -28,7 +28,7 @@ def _build_parser() -> argparse.ArgumentParser:
         "--version", action="version", version=f"%(prog)s {version('miskatonic-log')}"
     )
     commands = parser.add_subparsers(dest="command", required=True)
-    for module in (weeks, stats, notes, repos):
+    for module in (weeks, stats, notes, repos, tags):
         module.register(commands)
     return parser
 

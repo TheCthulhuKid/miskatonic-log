@@ -171,6 +171,7 @@ mlog notes                    # this week's inbox notes, day by day
 mlog repos                    # the repos MiskatonicLog reads
 mlog repos add                # read the repo of the current folder from now on
 mlog repos remove kult        # stop reading a repo
+mlog tags sample --without kult  # draw 60 collected commits to label by hand
 mlog --version                # the installed version; CHANGELOG.md lists what each one changed
 ```
 
@@ -346,6 +347,20 @@ has, and a folder name holding a space or a `]`, which no note could name.
 `repos remove <name>` takes a repo out of the list by its folder name. When two repos share a
 name, give the path of one. Neither command creates a config file: write it first, as shown under
 [Configuration](#configuration).
+
+### tags
+
+Work in progress: tagging each commit with its type (`feat`, `fix`, `refactor`, `test`, `docs`,
+`chore` or `ci`) on a small local model, measured against commits labelled by hand. So far there
+is the first half of the measuring.
+
+`tags sample` draws 60 commits from all collected weeks and writes them to
+`<journal>/tagging/labels.jsonl`, one commit per line with its link, subject and changed files.
+The commits are spread over the types their subjects name, with subjects that name none as a
+group of their own, so a rare type is not crowded out by `feat`. `--without <repo>` leaves a
+repo's commits out and can be repeated. You then fill in each line's `type` by hand; it is left
+empty on purpose, so the subject's own type does not decide your label. A labels file that
+exists is never replaced.
 
 ## Roadmap
 
