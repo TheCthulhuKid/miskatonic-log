@@ -11,6 +11,7 @@ from miskatonic_log.cli import main
 from miskatonic_log.collectors.notes import InboxCollector
 from miskatonic_log.events import Event, read_events, write_events
 from miskatonic_log.interview import Questions
+from miskatonic_log.labels import labels_file, read_labels
 from miskatonic_log.llm import LLMAccessError, LLMError, Usage
 from miskatonic_log.summarise import Claim, ClaimKind, ThreadSummary
 
@@ -337,3 +338,9 @@ def test_stats_prints_each_weeks_edit_rate(config_file, tmp_path, capsys):
 
     week_row = capsys.readouterr().out.splitlines()[1]
     assert week_row.split() == ["2026-W47", "2", "1", "1", "0", "50%"]
+
+
+def test_tags_sample_says_where_the_labels_are(config_file, week_folder, tmp_path, capsys):
+    assert main(["--config", str(config_file), "tags", "sample"]) == 0
+    assert str(labels_file(tmp_path)) in capsys.readouterr().out
+    assert [label.title for label in read_labels(labels_file(tmp_path))] == ["git 17"]
